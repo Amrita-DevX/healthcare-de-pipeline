@@ -1,0 +1,11 @@
+diagnosis_code,description,category
+E11.9,Type 2 diabetes mellitus without complications,Endocrine
+I10,Essential (primary) hypertension,Circulatory
+J45.909,"Unspecified asthma, uncomplicated",Respiratory
+M54.5,Low back pain,Musculoskeletal
+K21.9,Gastro-esophageal reflux disease without esophagitis,Digestive
+F41.1,Generalized anxiety disorder,Mental Health
+N39.0,"Urinary tract infection, site not specified",Genitourinary
+R51,Headache,Symptoms
+Z00.00,General adult medical exam without abnormal findings,Wellness
+C50.911,"Malignant neoplasm of breast, unspecified",Oncology
