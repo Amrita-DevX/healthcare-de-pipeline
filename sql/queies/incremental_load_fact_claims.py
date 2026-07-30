@@ -2,6 +2,7 @@ import pyodbc
 import pandas as pd
 import os
 from google.cloud import bigquery
+from data_quality_checks import run_data_quality_checks
 
 SQL_SERVER_CONN_STR = (
     "DRIVER={ODBC Driver 17 for SQL Server};"
@@ -50,6 +51,19 @@ row_count = len(new_rows_df)
 print(f"Rows to load: {row_count}")
 
 if row_count > 0:
+    # --- Data quality gate: run BEFORE any BigQuery load ---
+    valid_providers_df = pd.read_sql("SELECT provider_id FROM dim_provider", sql_conn)
+    valid_provider_ids = set(valid_providers_df['provider_id'])
+
+    dq_passed = run_data_quality_checks(new_rows_df, valid_provider_ids, sql_conn, PIPELINE_NAME)
+
+    if not dq_passed:
+        print("Data quality checks FAILED. Halting pipeline before BigQuery load.")
+        sql_conn.close()
+        raise SystemExit("Pipeline halted due to data quality failures. Check data_quality_log for details.")
+
+    print("All data quality checks passed. Proceeding to load.")
+
     bq_client = bigquery.Client.from_service_account_json(BQ_KEY_PATH)
     staging_table = f"{BQ_PROJECT}.{BQ_DATASET}.fact_claims_incremental_staging"
 
@@ -99,3 +113,5 @@ if row_count > 0:
 
 else:
     print("No new data.")
+
+sql_conn.close()

@@ -50,3 +50,37 @@ CREATE TABLE fact_claims (
     status VARCHAR(20),
     last_modified_date DATETIME
 );
+
+-- Step 1: Staging table, no PK constraint, accepts dirty data as-is
+CREATE TABLE fact_claims_staging (
+    claim_id VARCHAR(15),
+    member_id VARCHAR(10),
+    provider_id VARCHAR(10),
+    diagnosis_code VARCHAR(10),
+    claim_date DATE,
+    submitted_date DATE,
+    processed_date DATE,
+    claim_amount DECIMAL(10,2),
+    status VARCHAR(20),
+    last_modified_date DATETIME
+);
+
+CREATE TABLE etl_watermark_control (
+    pipeline_name VARCHAR(100) PRIMARY KEY,
+    last_successful_run_timestamp DATETIME,
+    last_run_status VARCHAR(20),
+    last_run_row_count INT,
+    updated_at DATETIME DEFAULT GETDATE()
+);
+
+
+CREATE TABLE data_quality_log (
+    log_id INT IDENTITY(1,1) PRIMARY KEY,
+    pipeline_name VARCHAR(100),
+    check_name VARCHAR(100),
+    check_status VARCHAR(20),        -- PASS / FAIL
+    failed_row_count INT,
+    check_details VARCHAR(500),
+    checked_at DATETIME DEFAULT GETDATE()
+);
+
