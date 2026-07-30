@@ -1,51 +1,51 @@
-provider_id,provider_name,specialty,city,npi_number
-PRV0001,Dr. Provider 1,Orthopedics,Pune,8479902459
-PRV0002,Dr. Provider 2,Dermatology,Bengaluru,3342331444
-PRV0003,Dr. Provider 3,Neurology,Pune,1127978094
-PRV0004,Dr. Provider 4,Dermatology,Bengaluru,9703905715
-PRV0005,Dr. Provider 5,Dermatology,Delhi,6241752544
-PRV0006,Dr. Provider 6,Pediatrics,Pune,7110082321
-PRV0007,Dr. Provider 7,Pediatrics,Bhubaneswar,8574149614
-PRV0008,Dr. Provider 8,Orthopedics,Mumbai,2631775357
-PRV0009,Dr. Provider 9,Oncology,Chennai,7887950851
-PRV0010,Dr. Provider 10,Cardiology,Kolkata,3303082117
-PRV0011,Dr. Provider 11,Neurology,Mumbai,7665963761
-PRV0012,Dr. Provider 12,Oncology,Bengaluru,4026113008
-PRV0013,Dr. Provider 13,Cardiology,Bengaluru,8615270538
-PRV0014,Dr. Provider 14,Orthopedics,Bengaluru,4721519026
-PRV0015,Dr. Provider 15,Neurology,Hyderabad,8877444318
-PRV0016,Dr. Provider 16,General Practice,Chennai,2525876051
-PRV0017,Dr. Provider 17,Pediatrics,Mumbai,4131575764
-PRV0018,Dr. Provider 18,General Practice,Kolkata,6924716023
-PRV0019,Dr. Provider 19,Dermatology,Chennai,4332894265
-PRV0020,Dr. Provider 20,Dermatology,Pune,8752612686
-PRV0021,Dr. Provider 21,Neurology,Hyderabad,1284277889
-PRV0022,Dr. Provider 22,Oncology,Bengaluru,8110054933
-PRV0023,Dr. Provider 23,Neurology,Kolkata,5908596099
-PRV0024,Dr. Provider 24,General Practice,Bengaluru,7609857128
-PRV0025,Dr. Provider 25,Neurology,Delhi,2554762903
-PRV0026,Dr. Provider 26,General Practice,Kolkata,1470939445
-PRV0027,Dr. Provider 27,General Practice,Delhi,3561557300
-PRV0028,Dr. Provider 28,Neurology,Delhi,5047709743
-PRV0029,Dr. Provider 29,Orthopedics,Hyderabad,2461042543
-PRV0030,Dr. Provider 30,Pediatrics,Delhi,5974249674
-PRV0031,Dr. Provider 31,Cardiology,Hyderabad,4272602734
-PRV0032,Dr. Provider 32,Orthopedics,Hyderabad,1854316681
-PRV0033,Dr. Provider 33,Oncology,Bhubaneswar,9592390865
-PRV0034,Dr. Provider 34,Oncology,Kolkata,1083651970
-PRV0035,Dr. Provider 35,Oncology,Hyderabad,2028439863
-PRV0036,Dr. Provider 36,Dermatology,Mumbai,9957813353
-PRV0037,Dr. Provider 37,Radiology,Mumbai,1540137296
-PRV0038,Dr. Provider 38,Radiology,Bhubaneswar,6633778586
-PRV0039,Dr. Provider 39,Oncology,Kolkata,2939118223
-PRV0040,Dr. Provider 40,Dermatology,Bengaluru,5569956444
-PRV0041,Dr. Provider 41,Cardiology,Bengaluru,3527331058
-PRV0042,Dr. Provider 42,Cardiology,Mumbai,1252860896
-PRV0043,Dr. Provider 43,Orthopedics,Pune,8987073217
-PRV0044,Dr. Provider 44,Orthopedics,Bengaluru,3084839399
-PRV0045,Dr. Provider 45,General Practice,Kolkata,2748309234
-PRV0046,Dr. Provider 46,Orthopedics,Mumbai,8125276666
-PRV0047,Dr. Provider 47,Oncology,Delhi,7060638140
-PRV0048,Dr. Provider 48,Cardiology,Mumbai,5555296751
-PRV0049,Dr. Provider 49,Oncology,Mumbai,2067970820
-PRV0050,Dr. Provider 50,Dermatology,Kolkata,5897045684
+provider_id,provider_name,specialty,city,npi_number,effective_date,end_date,is_current
+PRV0001,Dr. Provider 1,Orthopedics,Pune,8479902459,,,
+PRV0002,Dr. Provider 2,Dermatology,Bengaluru,3342331444,,,
+PRV0003,Dr. Provider 3,Neurology,Pune,1127978094,,,
+PRV0004,Dr. Provider 4,Dermatology,Bengaluru,9703905715,,,
+PRV0005,Dr. Provider 5,Dermatology,Delhi,6241752544,,,
+PRV0006,Dr. Provider 6,Pediatrics,Pune,7110082321,,,
+PRV0007,Dr. Provider 7,Pediatrics,Bhubaneswar,8574149614,,,
+PRV0008,Dr. Provider 8,Orthopedics,Mumbai,2631775357,,,
+PRV0009,Dr. Provider 9,Oncology,Chennai,7887950851,,,
+PRV0010,Dr. Provider 10,Cardiology,Kolkata,3303082117,,,
+PRV0011,Dr. Provider 11,Neurology,Mumbai,7665963761,,,
+PRV0012,Dr. Provider 12,Oncology,Bengaluru,4026113008,,,
+PRV0013,Dr. Provider 13,Cardiology,Bengaluru,8615270538,,,
+PRV0014,Dr. Provider 14,Orthopedics,Bengaluru,4721519026,,,
+PRV0015,Dr. Provider 15,Neurology,Hyderabad,8877444318,,,
+PRV0016,Dr. Provider 16,General Practice,Chennai,2525876051,,,
+PRV0017,Dr. Provider 17,Pediatrics,Mumbai,4131575764,,,
+PRV0018,Dr. Provider 18,General Practice,Kolkata,6924716023,,,
+PRV0019,Dr. Provider 19,Dermatology,Chennai,4332894265,,,
+PRV0020,Dr. Provider 20,Dermatology,Pune,8752612686,,,
+PRV0021,Dr. Provider 21,Neurology,Hyderabad,1284277889,,,
+PRV0022,Dr. Provider 22,Oncology,Bengaluru,8110054933,,,
+PRV0023,Dr. Provider 23,Neurology,Kolkata,5908596099,,,
+PRV0024,Dr. Provider 24,General Practice,Bengaluru,7609857128,,,
+PRV0025,Dr. Provider 25,Neurology,Delhi,2554762903,,,
+PRV0026,Dr. Provider 26,General Practice,Kolkata,1470939445,,,
+PRV0027,Dr. Provider 27,General Practice,Delhi,3561557300,,,
+PRV0028,Dr. Provider 28,Neurology,Delhi,5047709743,,,
+PRV0029,Dr. Provider 29,Orthopedics,Hyderabad,2461042543,,,
+PRV0030,Dr. Provider 30,Pediatrics,Delhi,5974249674,,,
+PRV0031,Dr. Provider 31,Cardiology,Hyderabad,4272602734,,,
+PRV0032,Dr. Provider 32,Orthopedics,Hyderabad,1854316681,,,
+PRV0033,Dr. Provider 33,Oncology,Bhubaneswar,9592390865,,,
+PRV0034,Dr. Provider 34,Oncology,Kolkata,1083651970,,,
+PRV0035,Dr. Provider 35,Oncology,Hyderabad,2028439863,,,
+PRV0036,Dr. Provider 36,Dermatology,Mumbai,9957813353,,,
+PRV0037,Dr. Provider 37,Radiology,Mumbai,1540137296,,,
+PRV0038,Dr. Provider 38,Radiology,Bhubaneswar,6633778586,,,
+PRV0039,Dr. Provider 39,Oncology,Kolkata,2939118223,,,
+PRV0040,Dr. Provider 40,Dermatology,Bengaluru,5569956444,,,
+PRV0041,Dr. Provider 41,Cardiology,Bengaluru,3527331058,,,
+PRV0042,Dr. Provider 42,Cardiology,Mumbai,1252860896,,,
+PRV0043,Dr. Provider 43,Orthopedics,Pune,8987073217,,,
+PRV0044,Dr. Provider 44,Orthopedics,Bengaluru,3084839399,,,
+PRV0045,Dr. Provider 45,General Practice,Kolkata,2748309234,,,
+PRV0046,Dr. Provider 46,Orthopedics,Mumbai,8125276666,,,
+PRV0047,Dr. Provider 47,Oncology,Delhi,7060638140,,,
+PRV0048,Dr. Provider 48,Cardiology,Mumbai,5555296751,,,
+PRV0049,Dr. Provider 49,Oncology,Mumbai,2067970820,,,
+PRV0050,Dr. Provider 50,Dermatology,Kolkata,5897045684,,,
