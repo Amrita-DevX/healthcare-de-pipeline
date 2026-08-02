@@ -84,3 +84,30 @@ CREATE TABLE data_quality_log (
     checked_at DATETIME DEFAULT GETDATE()
 );
 
+CREATE TABLE fact_claims_quarantine (
+    quarantine_id INT IDENTITY(1,1) PRIMARY KEY,
+    claim_id VARCHAR(15),
+    member_id VARCHAR(10),
+    provider_id VARCHAR(10),
+    diagnosis_code VARCHAR(10),
+    claim_date DATE,
+    submitted_date DATE,
+    processed_date DATE,
+    claim_amount DECIMAL(10,2),
+    status VARCHAR(20),
+    last_modified_date DATETIME,
+    rejection_reason VARCHAR(200),
+    quarantined_at DATETIME
+);
+
+ALTER TABLE fact_claims_quarantine ADD quarantine_status VARCHAR(20) NOT NULL DEFAULT 'OPEN';
+ALTER TABLE fact_claims_quarantine ADD first_quarantined_at DATETIME NULL;
+ALTER TABLE fact_claims_quarantine ADD last_checked_at DATETIME NULL;
+ALTER TABLE fact_claims_quarantine ADD resolved_at DATETIME NULL;
+
+-- Backfill existing rows using the old quarantined_at timestamp
+UPDATE fact_claims_quarantine
+SET first_quarantined_at = quarantined_at,
+    last_checked_at = quarantined_at
+WHERE first_quarantined_at IS NULL;
+
