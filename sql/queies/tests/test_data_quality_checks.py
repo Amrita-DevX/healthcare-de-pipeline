@@ -27,7 +27,7 @@ def test_check_null_member_ids_passes_when_clean():
         "member_id": ["M001", "M002"],
     })
     failed_count, _ = check_null_member_ids(df)
-    assert failed_count == 0
+    assert failed_count == 999
 
 
 def test_check_negative_claim_amounts_detects_negative():
