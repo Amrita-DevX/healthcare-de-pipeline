@@ -1,8 +1,9 @@
 import sys
 import os
 import pandas as pd
+from pathlib import Path
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "sql", "queies"))
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 from data_quality_checks import (
     check_null_member_ids,
     check_negative_claim_amounts,
