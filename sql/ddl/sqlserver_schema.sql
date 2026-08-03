@@ -111,3 +111,38 @@ SET first_quarantined_at = quarantined_at,
     last_checked_at = quarantined_at
 WHERE first_quarantined_at IS NULL;
 
+ALTER TABLE  HealthcareClaimsDB..dim_member ADD ssn VARCHAR(11) NULL;
+
+-- Populate with fake but realistic-looking SSNs for testing
+UPDATE HealthcareClaimsDB..dim_member
+SET ssn = FORMAT(ABS(CHECKSUM(NEWID())) % 900 + 100, '000') + '-' +
+          FORMAT(ABS(CHECKSUM(NEWID())) % 90 + 10, '00') + '-' +
+          FORMAT(ABS(CHECKSUM(NEWID())) % 9000 + 1000, '0000');
+
+
+ ALTER TABLE HealthcareClaimsDB..dim_member
+ALTER COLUMN ssn ADD MASKED WITH (FUNCTION = 'partial(0,"XXX-XX-",4)');
+
+ALTER TABLE HealthcareClaimsDB..dim_member
+ALTER COLUMN last_name ADD MASKED WITH (FUNCTION = 'partial(1,"XXXXX",0)');
+
+
+-- As the table owner/admin (dbo), you'll see real values:
+SELECT member_id, first_name, last_name, ssn FROM HealthcareClaimsDB..dim_member;
+
+-- Now create a restricted test user with no UNMASK permission:
+USE HealthcareClaimsDB;
+GO
+
+CREATE USER test_analyst WITHOUT LOGIN;
+GO
+
+-- 2. Grant SELECT on the specific table
+GRANT SELECT ON dbo.dim_member TO test_analyst;
+GO
+
+EXECUTE AS USER = 'test_analyst';
+SELECT member_id, first_name, last_name, ssn FROM HealthcareClaimsDB..dim_member;  -- SSN/last_name now show masked
+REVERT;
+
+
